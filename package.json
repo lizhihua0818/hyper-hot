@@ -1,0 +1,15 @@
+{
+  "name": "hyper-hot",
+  "version": "1.0.0",
+  "description": "每日实时热搜资讯聚合",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "docker:build": "docker build -t hyper-hot .",
+    "docker:run": "docker run -d -p 3000:3000 --name hyper-hot hyper-hot",
+    "docker:stop": "docker stop hyper-hot && docker rm hyper-hot"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

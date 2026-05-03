@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实时热搜资讯</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="bg-decor"></div>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">📊</span>
+      <h1>实时热搜</h1>
+    </div>
+    <div class="header-meta">
+      <span class="update-time" id="updateTime">加载中...</span>
+      <button class="btn-refresh" id="btnRefresh" title="刷新所有数据">
+        <span class="refresh-icon">⟳</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <!-- filled by JS -->
+</nav>
+
+<main class="main">
+  <div class="status-bar" id="statusBar">
+    <span class="status-dot"></span>
+    <span class="status-text" id="statusText">准备加载...</span>
+    <span class="countdown" id="countdown"></span>
+  </div>
+  <div class="card-list" id="cardList">
+    <!-- skeleton -->
+    <div class="skeleton" style="--delay:0s"></div>
+    <div class="skeleton" style="--delay:0.05s"></div>
+    <div class="skeleton" style="--delay:0.1s"></div>
+    <div class="skeleton" style="--delay:0.15s"></div>
+    <div class="skeleton" style="--delay:0.2s"></div>
+    <div class="skeleton" style="--delay:0.25s"></div>
+    <div class="skeleton" style="--delay:0.3s"></div>
+    <div class="skeleton" style="--delay:0.35s"></div>
+    <div class="skeleton" style="--delay:0.4s"></div>
+    <div class="skeleton" style="--delay:0.45s"></div>
+  </div>
+  <div class="empty-state" id="emptyState" hidden>
+    <span class="empty-icon">📭</span>
+    <p>暂无数据</p>
+    <button class="btn-retry" onclick="refreshCurrent()">重新加载</button>
+  </div>
+  <div class="error-state" id="errorState" hidden>
+    <span class="error-icon">⚠️</span>
+    <p id="errorMsg">加载失败</p>
+    <button class="btn-retry" onclick="refreshCurrent()">重试</button>
+  </div>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
